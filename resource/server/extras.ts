@@ -78,6 +78,8 @@ onClientCallback(
     if (!boss) return fail("BOSS_ERR_DENIED");
     // Stashes take a job list only: a gang stash could not be kept to the gang by the inventory itself.
     if (boss.point.type !== "job") return fail("BOSS_ERR_NO_STASH");
+    // Only at a boss point: a menu another script opened has no place, and the stash would be storage anywhere.
+    if (boss.point.radius === 0) return fail("BOSS_ERR_STASH_FAR");
     const name = `boss_${boss.point.owner}`;
     if (!registered.has(name)) {
       inventory.registerStash(name, boss.point.label, 50, 200_000, [

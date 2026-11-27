@@ -15,6 +15,7 @@
   "BOSS_BONUS_GOT": "You got a ${0} bonus from {1}",
   "BOSS_STASH": "Boss stash",
   "BOSS_ERR_NO_STASH": "This group has no stash",
+  "BOSS_ERR_STASH_FAR": "The stash opens only at the boss office",
   "BOSS_DONE": "Done",
   "BOSS_HIRED": "You were hired by {0} as {1}",
   "BOSS_GRADED": "Your grade at {0} is now {1}",
