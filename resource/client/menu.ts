@@ -7,7 +7,7 @@ import {
 } from "@aicore8/lib/client";
 import { groupDigits, record } from "@aicore8/lib/shared";
 import { Locale } from "common";
-import { EVENTS } from "common/boss";
+import { EVENTS, readOwnTarget } from "common/boss";
 
 const FALLBACK = { fallback: "BOSS_ERR_DENIED" };
 /** Runs a boss action; the server's refusal shows by itself, a success says so. */
@@ -45,7 +45,10 @@ export async function openBoss(id: string): Promise<void> {
         icon: "wallet",
       },
       { id: "hire", label: Locale("BOSS_HIRE"), icon: "user" },
-      { id: "stash", label: Locale("BOSS_STASH"), icon: "box-open" },
+      // The stash opens only at a boss point (the server checks the same), not in a menu another script opened.
+      ...(readOwnTarget(id)
+        ? []
+        : [{ id: "stash", label: Locale("BOSS_STASH"), icon: "box-open" }]),
       ...members.map((m) => ({
         id: `m:${Number(m.id)}`,
         label: String(m.name),
