@@ -45,6 +45,7 @@ export async function openBoss(id: string): Promise<void> {
         icon: "wallet",
       },
       { id: "hire", label: Locale("BOSS_HIRE"), icon: "user" },
+      { id: "stash", label: Locale("BOSS_STASH"), icon: "box-open" },
       ...members.map((m) => ({
         id: `m:${Number(m.id)}`,
         label: String(m.name),
@@ -81,6 +82,8 @@ export async function openBoss(id: string): Promise<void> {
     });
     if (!values) return;
     await act(EVENTS.money, [id, kind, Math.floor(Number(values.amount))]);
+  } else if (picked === "stash") {
+    await callAction(EVENTS.stash, [id], FALLBACK);
   } else if (picked === "hire") {
     const target = nearestPlayer(3);
     if (target === null) return notify(Locale("BOSS_ERR_TARGET"), "error");
@@ -93,10 +96,31 @@ export async function openBoss(id: string): Promise<void> {
       title: Locale("BOSS_MEMBER"),
       items: [
         { id: "grade", label: Locale("BOSS_SET_GRADE"), icon: "ranking-star" },
+        { id: "bonus", label: Locale("BOSS_BONUS"), icon: "money-bill-wave" },
         { id: "fire", label: Locale("BOSS_FIRE"), icon: "user" },
       ],
     });
-    if (action === "fire") await act(EVENTS.member, [id, "fire", target]);
+    if (action === "bonus") {
+      const values = await input({
+        title: Locale("BOSS_BONUS"),
+        confirm: Locale("BOSS_CONFIRM"),
+        fields: [
+          {
+            name: "amount",
+            label: Locale("BOSS_AMOUNT"),
+            type: "number",
+            min: 1,
+          },
+        ],
+      });
+      if (values)
+        await act(EVENTS.bonus, [
+          id,
+          target,
+          Math.floor(Number(values.amount)),
+        ]);
+    } else if (action === "fire")
+      await act(EVENTS.member, [id, "fire", target]);
     else if (action === "grade") {
       const grade = await pickGrade(grades);
       if (grade !== null)

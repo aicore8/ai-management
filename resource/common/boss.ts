@@ -17,6 +17,10 @@ export const EVENTS = {
   member: "ai-management:member",
   /** Callback: (pointId, kind: "deposit" | "withdraw", amount) -> { ok } the group account. */
   money: "ai-management:money",
+  /** Callback: (pointId, target serverId, amount) -> { ok } pay a member a bonus from the group account. */
+  bonus: "ai-management:bonus",
+  /** Callback: (pointId) -> { ok } open the job's boss stash. */
+  stash: "ai-management:stash",
 } as const;
 
 export interface BossPoint {

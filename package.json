@@ -39,5 +39,8 @@
   },
   "fxFiles": [
     "data/points.json"
+  ],
+  "fxProvide": [
+    "qb-management"
   ]
 }

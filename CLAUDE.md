@@ -12,9 +12,13 @@ Boss points of jobs and gangs: members with a boss grade hire the closest player
 - The account is the group's `bank` shared account in ai-core (the same ai-banking shows to bosses).
 - Other scripts open the menu without a point (owner decision: tablets and QB / ESX scripts reach it): the caller's own current job / active gang, or a group it holds by name (`ownTarget` ids `@job`, `@gang`, `@job:<name>`); no distance check, the server still requires a boss grade of that group. QB's `qb-bossmenu:client:OpenMenu` / `qb-gangmenu:client:OpenMenu` and ESX's `esx_society:openBossMenu` are answered as local events only while qb-management, qbx_management or esx_society do not run (server-sent ones are not).
 
+- Bonus (member menu): a boss pays an online member of the group from the group account into their bank, one lib `money.transfer`. Boss stash (menu item): one stash per job (`boss_<job>`, 50 slots, 200 kg, registered on first open with the job as its only job); gangs get none, lib `registerStash` takes a job list only. Ideas from kora_management (GPL-3.0).
+- qb-management server exports (`server/extras.ts`, `fxProvide`): GetAccount / AddMoney / RemoveMoney (jobs) and GetGangAccount / AddGangMoney / RemoveGangMoney (gangs) on the group's shared `bank`.
+
 ## Contracts
 
 - Callbacks: `resource/common/boss.ts`; panel schema `resource/server/schema.ts`.
+- Server exports (own and `qb-management`): GetAccount, AddMoney, RemoveMoney, GetGangAccount, AddGangMoney, RemoveGangMoney.
 - Client export `OpenBossMenu(type?: "job" | "gang", name?)` (`resource/client/remote.ts`): the boss menu of the player's own group.
 
 ## Entry points
