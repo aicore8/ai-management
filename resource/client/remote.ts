@@ -15,13 +15,15 @@ registerExport("OpenBossMenu", (type: unknown, name: unknown) =>
 );
 
 // QB / ESX scripts open their framework's boss menu with these local events; the real menu answers them while it runs.
+// qb-management is not asked: ai-management `provide`s that name, so it reads started while this script runs (the
+// real one cannot run next to it: ai-core reports the pair).
 const answered = (...resources: string[]) =>
   resources.some((r) => GetResourceState(r) === "started");
 on("qb-bossmenu:client:OpenMenu", () => {
-  if (!answered("qb-management", "qbx_management")) open("job");
+  if (!answered("qbx_management")) open("job");
 });
 on("qb-gangmenu:client:OpenMenu", () => {
-  if (!answered("qb-management", "qbx_management")) open("gang");
+  if (!answered("qbx_management")) open("gang");
 });
 on("esx_society:openBossMenu", (society: unknown) => {
   if (!answered("esx_society"))
