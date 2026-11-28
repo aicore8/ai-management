@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/aicore8/ai-management/compare/v0.2.3...v0.3.0) (2026-11-28)
+
+
+### New Features
+
+* member bonus, job boss stash and qb-management account exports ([e61f7d9](https://github.com/aicore8/ai-management/commit/e61f7d916bfe43f7dde7068f41e6436887e64f59))
+
+
+### Bug Fixes
+
+* answer qb-bossmenu / qb-gangmenu again now that ai-management provides qb-management ([9fc4ae7](https://github.com/aicore8/ai-management/commit/9fc4ae7ff577920ec916fd6ed25f57245a5b6d4c))
+* hide the stash item in a boss menu another script opened ([ddabccf](https://github.com/aicore8/ai-management/commit/ddabccfeaac437fd361e088f809fb0c85e86b8aa))
+* the boss stash opens only at a boss point ([21e0103](https://github.com/aicore8/ai-management/commit/21e010365560c692e4acea3465ad213a4c6bb730))
+
 ## [0.2.3](https://github.com/aicore8/ai-management/compare/v0.2.2...v0.2.3) (2026-11-18)
 
 
