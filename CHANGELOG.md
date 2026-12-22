@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/aicore8/ai-management/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Documentation
+
+* **rules:** match the note to the current code ([da686ce](https://github.com/aicore8/ai-management/commit/da686ceb18751fa129c939783f4a6d2fe7cc59ca))
+
 ## [0.3.0](https://github.com/aicore8/ai-management/compare/v0.2.3...v0.3.0) (2026-11-28)
 
 
